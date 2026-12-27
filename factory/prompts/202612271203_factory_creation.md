@@ -129,6 +129,12 @@ ARCHITECTURE RULES
   justification.
 
 WORKING RULES
+- Only run read-only git commands, such as status, diff, log and show. Never
+  stage, commit, push, reset, restore or switch branches. I run every commit and
+  rollback myself. This also applies to the factory's tools and agents.
+  - When work is ready to be committed, give me a commit message and list the
+    files it covers.
+  - To undo your own changes, edit the files. Do not use git.
 - Name every Markdown file yyyymmddhhmm_file_name.md, with the name in lowercase
   snake_case, for example 202612271203_factory_creation.md.
   - Always get the prefix by running `date +%Y%m%d%H%M` in bash. Never type,
@@ -193,8 +199,9 @@ PHASES
    - spec and slice validation, cargo fmt, clippy with warnings denied, build
    - Markdown file names follow the naming rule
    - change log: every change to an app, shared crate or .slint library has an
-     entry with valid links and stated reasons, approved entries are complete and unmodified, and the change
-     log is up to date. A draft may lack only its verification result and approver
+     entry with valid links and stated reasons, approved entries are complete
+     and unmodified, and changelog.md is up to date. A draft may lack only its
+     verification result and approver
    - domain unit tests
    - headless UI tests using Slint's testing backend, pinned to the exact
      Slint version because its API is still preliminary
